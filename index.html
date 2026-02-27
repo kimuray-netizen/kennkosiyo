@@ -1,0 +1,467 @@
+import React, { useState, useEffect } from 'react';
+import { Heart, Clock, ChevronRight, Camera, Sparkles, User, ShieldCheck, Zap, Quote, CheckCircle2, Calendar, Gem, Star } from 'lucide-react';
+
+const App = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
+  const worries = [
+    {
+      icon: <User className="w-8 h-8" />,
+      title: "ドレス試着で感じる二の腕・背中",
+      description: "オフショルやビスチェに憧れながらも、二の腕のたるみや背中のお肉が気になって選べない...",
+      color: "bg-stone-800 text-white"
+    },
+    {
+      icon: <Camera className="w-8 h-8" />,
+      title: "フォト婚前にあご下をスッキリ",
+      description: "一生残る写真だからこそ、横から撮られたときのフェイスラインが気になってしまう。",
+      color: "bg-rose-100 text-rose-600"
+    },
+    {
+      icon: <Clock className="w-8 h-8" />,
+      title: "式まで時間がなくて焦っている",
+      description: "「もっと早く始めていれば…」と後悔. 準備で忙しく、運動する時間も体力もない。",
+      color: "bg-stone-800 text-white"
+    },
+    {
+      icon: <Zap className="w-8 h-8" />,
+      title: "ダイエットしても「そこだけ」",
+      description: "全体は痩せてきたのに、お腹・太もも・二の腕だけが頑固に残ってしまう。",
+      color: "bg-stone-100 text-stone-600"
+    }
+  ];
+
+  const testimonials = [
+    {
+      text: "式の3ヶ月前に思い切って受けました。ずっとコンプレックスだった二の腕が、ドレスを着たときにスッキリしていて本当に嬉しかったです。旦那にも『すごく綺麗だよ』と言ってもらえて泣きそうになりました。",
+      profile: "28歳・挙式3ヶ月前に施術 Mさん"
+    },
+    {
+      text: "フォトウェディングの撮影で横顔を撮られるのが嫌で、あご下のスルリムを受けました。撮影の3週間前でしたが十分間に合い、完成した写真のフェイスラインが気に入っています。",
+      profile: "31歳・フォトウェディング前に施術 Kさん"
+    }
+  ];
+
+  const voiceData = [
+    {
+      rating: 5,
+      quote: "式の二週間前に二の腕と背中を受けました。オフショルのドレスを選んでいたので不安でしたが、フィッティングのときに『すごくお似合いです』と言っていただけて、自信が持てました！",
+      icon: "💍",
+      name: "Rさん",
+      profile: "27歳・挙式2週間前"
+    },
+    {
+      rating: 5,
+      quote: "撮影3週間前にあご下のスルリムを受けました。横顔の写真を見て『こんなにスッキリしてる！』と感動。一生の思い出になる写真なので、やってよかったと心から思います。",
+      icon: "📸",
+      name: "Kさん",
+      profile: "30歳・フォト婚前"
+    },
+    {
+      rating: 4,
+      quote: "お腹まわりが気になっていたのですが、2回の施術でウェストがスッキリ。ドレスのシルエットが全然違って、旦那も驚いていました。余裕を持って始めて良かったです。",
+      icon: "🌸",
+      name: "Nさん",
+      profile: "33歳・挙式6ヶ月前"
+    }
+  ];
+
+  const reasons = [
+    {
+      id: "01",
+      title: "式直前の「駆け込み」間に合うスピード感",
+      content: "式直前の3ヶ月〜1ヶ月前は、試着のたびに「背中の肉が…」「二の腕가…」と焦るもの。スルリムは脂肪吸引のような長いダウンタイムがなく、最短１日〜数週間で変化を実感しやすいため、「今すぐなんとかしたい」という駆け込み需要に応えてくれます。"
+    },
+    {
+      id: "02",
+      title: "背中・二の腕・あご下など\nドレス姿を左右する部位を重点的に",
+      content: "ウェディングドレスで目立つ「背中」「二の腕」「あご下」を引き締めるだけでドレス姿は見違えます。着たいドレスのデザインに合わせて気になる部位を選んで施術できます。",
+      check: "部位を指定して痩せられる"
+    },
+    {
+      id: "03",
+      title: "施術約15分 翌日から\nメイク・日常生活OK",
+      content: "注射を打つだけで手術不要. 施術後はシャワーも当日から、メイクも翌日からOK。結婚準備で忙しいプレ花嫁でも、ランチタイムや隙間時間に通えます。式場見学のついでにも立ち寄れる手軽さ。",
+      check: "翌日から普通の生活"
+    },
+    {
+      id: "04",
+      title: "リバウンドしにくい安心感",
+      content: "慣れない準備のストレスで、つい甘いものを食べてしまったり、暴飲暴食したくなったりすることも……。スルリムは脂肪細胞の数そのものを減らすため、「多少の増減があっても、一度スッキリさせたラインが崩れにくい」という安心感が、精神的な支えになります。"
+    }
+  ];
+
+  const timeline = [
+    {
+      period: "挙式3ヶ月前",
+      title: "無料カウンセリング",
+      description: "気になる部位を医師と相談。施術内容や効果について詳しくご説明し、最適なプランをご提案します。",
+      icon: <Calendar className="w-5 h-5" />
+    },
+    {
+      period: "挙式2ヶ月前",
+      title: "スルリムの実施",
+      description: "一回で効果を感じていただけます。効果は翌日から1週間で出る方もいます👌",
+      icon: <Zap className="w-5 h-5" />
+    },
+    {
+      period: "挙式1ヶ月前",
+      title: "ドレス最終フィッティング",
+      description: "スッキリした体型でドレスを試着. ほとんどのプレ花嫁さんが「変わった！」を実感する時期です。",
+      icon: <CheckCircle2 className="w-5 h-5" />
+    },
+    {
+      period: "挙式当日",
+      title: "✨ 最高の一日を, 最高の自分で",
+      description: "自信を持ってドレスを着こなし、一生の思い出に残る写真を残せます。",
+      icon: <Gem className="w-5 h-5" />,
+      highlight: true
+    }
+  ];
+
+  const comparisonCategories = [
+    {
+      name: "効果が出るまで",
+      lipo: "1ヶ月〜3ヶ月",
+      cool: "1ヶ月〜3ヶ月",
+      slim: "翌日〜1週間",
+    },
+    {
+      name: "部分痩せ",
+      lipo: "ごっそり落とす",
+      cool: "範囲限定的",
+      slim: "自由自在\n部分痩せ特化！",
+    },
+    {
+      name: "リバウンド",
+      lipo: "しにくい",
+      cool: "しにくい",
+      slim: "しにくい",
+    },
+    {
+      name: "準備・金額",
+      lipo: "30万〜100万円以上\n手術・固定が必要",
+      cool: "1部位 3万〜10万円\n1回60分の拘束",
+      slim: "税込9,800円〜✨\n約15分の施術のみ！",
+    },
+    {
+      name: "ダウンタイム",
+      lipo: "非常に重い",
+      cool: "軽い",
+      slim: "0を追求",
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-stone-50 font-sans text-stone-800 overflow-x-hidden">
+      {/* Navigation */}
+      <nav className="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-stone-200">
+        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+          <div className="text-lg lg:text-xl font-serif font-bold tracking-widest text-stone-700 uppercase">Slim Injection</div>
+          <button className="bg-stone-800 text-white px-5 py-1.5 rounded-full text-xs lg:text-sm font-medium hover:bg-stone-700 transition-colors">
+            無料カウンセリング
+          </button>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative pt-24 pb-16 lg:pt-48 lg:pb-32 flex flex-col items-center overflow-hidden text-center px-4">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-full bg-[#fdf8f4] -z-10 rounded-full blur-[80px] lg:blur-[120px] opacity-60"></div>
+        
+        <div className={`max-w-5xl mx-auto transition-all duration-1000 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
+          <span className="inline-block py-1 px-4 bg-stone-100 text-stone-600 text-[10px] lg:text-xs font-semibold tracking-[0.2em] uppercase mb-6 rounded-full border border-stone-200">
+            Wedding Beauty Medical
+          </span>
+          
+          <h1 className="text-4xl sm:text-5xl lg:text-8xl font-serif leading-tight lg:leading-[1.15] mb-8 lg:mb-12 tracking-tight text-stone-900">
+            一生に一度の日に、<br />
+            <span className="text-stone-400 italic">最高の私で</span><br />
+            ドレスを纏いたい。
+          </h1>
+          
+          <div className="text-base sm:text-lg lg:text-2xl text-stone-600 mb-10 lg:mb-16 leading-relaxed max-w-4xl mx-auto text-center px-2">
+            <p className="mb-3">
+              ダイエットを頑張っても、「そこだけ」落ちない悩みはありませんか？<br className="hidden sm:block" />
+              「背中」「二の腕」「あご下」を引き締めるだけでドレス姿は見違えます。
+            </p>
+            <p>
+              スルリム注射は、部分痩せに特化！！脂肪細胞を直接破壊。<br />
+              リバウンド０を追求し、最短で理想のシルエットへ。
+            </p>
+          </div>
+
+          <div className="flex justify-center gap-3 lg:gap-10 mb-12 lg:mb-16">
+            {[
+              { label: "クリニック", value: "34", unit: "院", sub: "全国" },
+              { label: "施術時間", value: "15", unit: "分", sub: "約", highlight: true },
+              { label: "友達数", value: "30", unit: "万人", sub: "" }
+            ].map((stat, i) => (
+              <div key={i} className="w-24 h-24 lg:w-32 lg:h-32 rounded-full border border-stone-200 bg-white flex flex-col items-center justify-center shadow-sm">
+                <span className="text-[9px] lg:text-xs text-stone-400 font-bold mb-0.5 tracking-tighter uppercase">{stat.label}</span>
+                <div className="flex items-baseline text-stone-800">
+                  {stat.sub && <span className="text-[8px] lg:text-xs mr-0.5">{stat.sub}</span>}
+                  <span className={`text-lg lg:text-3xl font-bold ${stat.highlight ? 'text-rose-400' : ''}`}>{stat.value}</span>
+                  <span className="text-[8px] lg:text-xs ml-0.5">{stat.unit}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          
+          <button className="group w-full sm:w-auto bg-stone-800 text-white px-10 py-5 lg:px-14 lg:py-6 rounded-full text-lg lg:text-xl font-bold flex items-center justify-center gap-3 hover:bg-stone-900 transition-all shadow-2xl mx-auto">
+            理想のラインを手に入れる
+            <ChevronRight className="group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
+      </section>
+
+      {/* Real Worries Section */}
+      <section className="py-16 lg:py-24 bg-stone-50 px-4">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-10 lg:mb-16">
+            <h2 className="text-2xl lg:text-4xl font-serif mb-6 leading-relaxed text-stone-900">
+              花嫁さんがドレス試着で感じる<br className="sm:hidden" />
+              <span className="text-stone-400 font-normal italic">リアルなお悩み 👗</span>
+            </h2>
+            <div className="w-16 lg:w-24 h-1 bg-stone-100 mx-auto"></div>
+          </div>
+          
+          <div className="flex flex-col gap-4 lg:gap-6">
+            {worries.map((worry, index) => (
+              <div key={index} className="bg-white p-5 lg:p-8 rounded-[1.5rem] lg:rounded-[2rem] border border-stone-100 shadow-sm flex flex-col sm:flex-row items-center sm:items-start gap-4 group transition-all hover:shadow-md">
+                <div className={`shrink-0 w-14 h-14 lg:w-16 lg:h-16 ${worry.color} rounded-xl lg:rounded-2xl flex items-center justify-center shadow-md`}>
+                  {worry.icon}
+                </div>
+                <div className="flex-1 text-center sm:text-left">
+                  <h3 className="text-lg lg:text-xl font-bold mb-2 text-stone-800">{worry.title}</h3>
+                  <p className="text-stone-500 leading-relaxed text-sm lg:text-base">
+                    {worry.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Message Section */}
+          <div className="mt-12 lg:mt-16 py-12 lg:py-20 px-6 lg:px-12 bg-[#fffcf9] rounded-[2rem] lg:rounded-[3rem] border border-stone-100 text-center lg:text-left overflow-hidden relative">
+            <div className="absolute -top-10 -right-10 opacity-5">
+              <Sparkles size={160} lg:size={200} />
+            </div>
+            
+            <div className="max-w-3xl mx-auto space-y-6 lg:space-y-8 relative z-10">
+              <h3 className="text-xl lg:text-3xl font-serif leading-relaxed text-stone-700 text-center lg:text-left">
+                一生に一度の日だから、<br />
+                <span className="font-bold underline decoration-rose-100 decoration-8 underline-offset-[-2px]">全力で綺麗なりたいと思って当たり前。</span>
+              </h3>
+              
+              <div className="space-y-5 text-stone-600 text-base lg:text-lg leading-loose text-left lg:text-left">
+                <p>
+                  結婚式の準備をしながら、ダイエットまで頑張るのは本当に大変なこと。<br className="hidden lg:block" />
+                  でも、一番輝く瞬間を後悔なく迎えたいという気持ちは、誰もが持つ自然な想いです。
+                </p>
+                <p>
+                  スルリム注射は、そんな「時間がない」「でも綺麗でいたい」という花嫁さんの願いに寄り添うために選ばれています。
+                </p>
+                <p className="text-stone-800 font-bold text-lg lg:text-2xl pt-2 pb-6 lg:pb-8 border-b border-stone-100 text-stone-900">
+                  ドレスのデザインを、体型で妥協しないでください。
+                </p>
+              </div>
+
+              {/* Testimonials - HERO VERSION */}
+              <div className="pt-8 lg:pt-10">
+                <h4 className="text-sm lg:text-lg font-bold text-stone-400 mb-6 flex items-center justify-center lg:justify-start gap-2 tracking-widest uppercase text-left">
+                  <Quote size={16} className="text-rose-200" />
+                  実際の花嫁さんからの口コミ
+                </h4>
+                
+                <div className="grid gap-6 lg:gap-8 text-left">
+                  {testimonials.map((item, idx) => (
+                    <div key={idx} className="bg-white p-5 lg:p-8 rounded-2xl shadow-sm border border-stone-100 relative">
+                      <p className="text-stone-600 leading-loose mb-4 italic text-sm lg:text-lg text-stone-600">
+                        「{item.text}」
+                      </p>
+                      <div className="flex items-center gap-3 text-stone-400">
+                        <div className="w-8 h-px bg-stone-200"></div>
+                        <span className="text-[10px] lg:text-sm font-medium">{item.profile}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 4 Reasons */}
+              <div className="mt-16 lg:mt-20 pt-12 lg:pt-16 border-t border-stone-100 text-left">
+                <h4 className="text-xl lg:text-3xl font-serif text-center mb-10 lg:mb-12 text-stone-800 leading-relaxed text-stone-900">
+                  忙しいプレ花嫁に選ばれる、<br className="sm:hidden" />
+                  4つの理由。
+                </h4>
+                
+                <div className="space-y-10 lg:space-y-12">
+                  {reasons.map((reason, idx) => (
+                    <div key={idx} className="flex flex-row gap-4 lg:gap-6 items-start group">
+                      <div className="text-3xl lg:text-5xl font-serif text-rose-100 font-bold italic leading-none shrink-0">
+                        {reason.id}
+                      </div>
+                      <div className="flex-1 text-stone-800">
+                        <h5 className="text-base lg:text-xl font-bold mb-2 lg:mb-4 whitespace-pre-wrap leading-snug">
+                          {reason.title}
+                        </h5>
+                        <p className="text-stone-500 leading-relaxed text-sm lg:text-lg mb-3 lg:mb-4">
+                          {reason.content}
+                        </p>
+                        {reason.check && (
+                          <div className="flex items-center gap-2 text-rose-400 font-bold text-[10px] lg:text-sm bg-rose-50/50 py-1.5 px-3 rounded-lg w-fit">
+                            <CheckCircle2 size={14} />
+                            {reason.check}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Timeline Section */}
+              <div className="mt-16 lg:mt-20 pt-12 lg:pt-16 border-t border-stone-100 text-left px-1 lg:px-0">
+                <h4 className="text-xl lg:text-3xl font-serif text-center mb-10 lg:mb-12 text-stone-800 text-stone-900">
+                  💍 結婚式までの<br className="sm:hidden" />スルリム活用タイムライン
+                </h4>
+                
+                <div className="relative max-w-2xl mx-auto space-y-10 lg:space-y-12 before:absolute before:inset-0 before:ml-5 before:-translate-x-px before:h-full before:w-0.5 before:bg-gradient-to-b before:from-stone-200 before:via-stone-200 before:to-transparent text-stone-800">
+                  {timeline.map((step, idx) => (
+                    <div key={idx} className="relative flex items-start gap-4 lg:gap-8 group">
+                      <div className={`flex items-center justify-center w-10 h-10 rounded-full border border-white shadow shrink-0 ${step.highlight ? 'bg-rose-400 text-white' : 'bg-stone-800 text-white'} z-10`}>
+                        {step.icon}
+                      </div>
+                      
+                      <div className="flex-1 bg-white p-6 lg:p-8 rounded-[1.5rem] lg:rounded-[2.5rem] shadow-sm border border-stone-100 transition-all hover:shadow-md">
+                        <div className="flex items-center gap-3 mb-3 lg:mb-4">
+                          <span className={`text-[10px] lg:text-sm font-bold px-3 py-1 lg:px-4 lg:py-1.5 rounded-full ${step.highlight ? 'bg-rose-50 text-rose-400' : 'bg-stone-100 text-stone-600'}`}>
+                            {step.period}
+                          </span>
+                        </div>
+                        <h5 className="text-base lg:text-xl font-bold mb-2 lg:mb-4 leading-snug">{step.title}</h5>
+                        <p className="text-stone-500 text-sm lg:text-base leading-relaxed">{step.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Comparison Table Section */}
+              <div className="mt-16 lg:mt-20 pt-12 lg:pt-16 border-t border-stone-100 text-left px-1 lg:px-0">
+                <h4 className="text-xl lg:text-3xl font-serif text-center mb-10 lg:mb-12 text-stone-800 leading-relaxed text-stone-900">
+                  他施術との比較でわかる<br className="sm:hidden" />
+                  スルリムが選ばれる理由
+                </h4>
+
+                <div className="overflow-x-auto -mx-6 lg:mx-0 px-6 lg:px-0">
+                  <table className="w-full min-w-[500px] border-collapse bg-white rounded-3xl overflow-hidden shadow-sm border border-stone-100 text-sm">
+                    <thead>
+                      <tr className="bg-stone-50">
+                        <th className="p-4 text-left border-b border-stone-100 font-bold text-stone-400 uppercase tracking-widest text-[10px]">項目</th>
+                        <th className="p-4 text-center border-b border-stone-100 text-stone-600 font-bold">脂肪吸引</th>
+                        <th className="p-4 text-center border-b border-stone-100 text-stone-600 font-bold">脂肪冷却</th>
+                        <th className="p-4 text-center border-b border-stone-100 bg-rose-50/50 text-rose-500 font-bold relative">
+                          <div className="absolute top-0 left-0 w-full h-1 bg-rose-400"></div>
+                          スルリム
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {comparisonCategories.map((cat, idx) => (
+                        <tr key={idx} className="group hover:bg-stone-50/50 transition-colors">
+                          <td className="p-4 font-bold text-stone-800 border-b border-stone-100 bg-stone-50/20 text-[11px] lg:text-sm">{cat.name}</td>
+                          <td className="p-4 text-center text-stone-500 border-b border-stone-100 whitespace-pre-wrap leading-relaxed text-[11px] lg:text-sm">{cat.lipo}</td>
+                          <td className="p-4 text-center text-stone-500 border-b border-stone-100 whitespace-pre-wrap leading-relaxed text-[11px] lg:text-sm">{cat.cool}</td>
+                          <td className="p-4 text-center font-bold text-rose-600 border-b border-rose-100 bg-rose-50/30 whitespace-pre-wrap leading-relaxed text-[11px] lg:text-sm">{cat.slim}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* COMPACT Voice - Brides' Voices Section */}
+              <div className="mt-16 lg:mt-20 pt-12 lg:pt-16 border-t border-stone-100 text-center lg:text-left">
+                <div className="mb-8 lg:mb-10 text-center lg:text-left">
+                  <p className="text-rose-400 font-bold text-[10px] lg:text-xs tracking-widest uppercase mb-1">Voice — 花嫁さんたちの声</p>
+                  <h4 className="text-xl lg:text-3xl font-serif text-stone-900 leading-tight">
+                    同じ悩みを持つ花嫁さんたちが、<br className="sm:hidden" />
+                    一歩踏み出しました。
+                  </h4>
+                </div>
+                
+                <div className="grid gap-4 lg:gap-6 max-w-4xl mx-auto">
+                  {voiceData.map((v, i) => (
+                    <div key={i} className="bg-white p-4 lg:p-6 rounded-[1.5rem] lg:rounded-[2rem] border border-stone-100 shadow-sm relative overflow-hidden transition-all hover:shadow-md text-left">
+                      <div className="flex items-start justify-between mb-3">
+                        <div className="flex gap-0.5">
+                          {[...Array(5)].map((_, idx) => (
+                            <Star 
+                              key={idx} 
+                              size={12} 
+                              className={idx < v.rating ? "text-rose-300 fill-rose-300" : "text-stone-200 fill-stone-200"} 
+                            />
+                          ))}
+                        </div>
+                        <span className="text-lg leading-none">{v.icon}</span>
+                      </div>
+                      
+                      <p className="text-stone-600 text-sm lg:text-base leading-relaxed mb-4 relative z-10">
+                        「{v.quote}」
+                      </p>
+                      
+                      <div className="flex items-center gap-3 border-t border-stone-50 pt-3">
+                        <div className="flex-1">
+                          <p className="font-bold text-stone-800 text-sm">{v.name}</p>
+                          <p className="text-stone-400 text-[10px] lg:text-xs">{v.profile}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+            </div>
+          </div>
+          
+          {/* Quick Benefit summary */}
+          <div className="mt-12 p-8 lg:p-10 bg-[#fdf8f4] rounded-[2rem] lg:rounded-[3rem] text-center border border-rose-50">
+            <p className="text-rose-400 font-bold mb-2 tracking-widest uppercase text-[10px] lg:text-xs">Solution</p>
+            <h4 className="text-2xl lg:text-3xl font-serif mb-5 lg:mb-6 leading-relaxed text-stone-900">そのお悩み, スルリム注射にお任せください</h4>
+            <p className="text-stone-600 max-w-2xl mx-auto text-base lg:text-lg leading-relaxed">
+              最先端の医療で、最短1週間。切らない・腫れない・リバウンドなしで、自信を持ってバージンロードを歩くお手伝いをします。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Floating CTA for Mobile */}
+      <div className="lg:hidden fixed bottom-6 left-6 right-6 z-50">
+        <button className="w-full bg-stone-800 text-white py-4 rounded-full font-bold shadow-2xl flex items-center justify-center gap-2 text-base active:scale-95 transition-transform">
+          無料カウンセリング予約
+          <ChevronRight size={18} />
+        </button>
+      </div>
+
+      {/* Footer */}
+      <footer className="py-16 bg-stone-50 border-t border-stone-200">
+        <div className="max-w-6xl mx-auto px-4 text-center text-stone-400 text-xs lg:text-sm">
+          <p className="mb-6 font-serif tracking-[0.3em] text-stone-600 uppercase text-sm lg:text-base uppercase tracking-widest">Slim Injection Clinic</p>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 mb-8">
+            <span className="hover:text-stone-800 cursor-pointer transition-colors">プライバシーポリシー</span>
+            <span className="hover:text-stone-800 cursor-pointer transition-colors">利用規約</span>
+            <span className="hover:text-stone-800 cursor-pointer transition-colors">運営会社</span>
+          </div>
+          <p>© 2024 Slim Injection Beauty Medical. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
